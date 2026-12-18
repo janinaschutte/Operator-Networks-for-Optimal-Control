@@ -9,7 +9,7 @@ to the optimal final-time adjoint of a heat-equation control problem. A single
 U-Net is compared with residual stacks of 2, 3, 5 and 7 U-Nets, each with about
 two million parameters. The reference adjoint determines the optimal control.
 
-![Three problems: input target and diffusivity, then reference adjoint](figures/problems.png)
+![Smooth affine problem: target and diffusivity mapped to the optimal final-time adjoint](figures/problem_affine.png)
 
 ## Install
 
@@ -34,7 +34,7 @@ python reproduce.py figures
 ```
 
 Outputs are in `results/figures/`: `table.tex`, `table.csv`, `figure4.pdf`,
-`figure4.png`, the plot data `mean.dat`/`max.dat`, and `problems.png`.
+`figure4.png`, the plot data `mean.dat`/`max.dat`, and `problem_affine.png`.
 The table uses CPU evaluations; Figure 4 uses GPU evaluations, as in the paper.
 `published/metrics.json` records per-sample errors and original checkpoint hashes.
 
@@ -79,7 +79,6 @@ python reproduce.py evaluate --output rerun
 | `training.py` | Training-only scalar normalization, standardized-target MSE, Adam and L-BFGS |
 | `reproduce.py` | Run data generation, training, validation-based architecture selection and CPU test evaluation |
 | `report.py` | Table and interface plot from the measured relative errors |
-| `problem_plot.py` | Input/output illustration above |
 
 Settings: 64×64 interior grid, 400 time steps, five repeats of 51 training/13
 validation samples and 100 fixed test samples; batch size 16, up to 30,000 Adam

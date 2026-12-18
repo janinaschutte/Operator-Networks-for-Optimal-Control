@@ -8,6 +8,7 @@ STAGES = (1, 2, 3, 5, 7)
 # Original two-input parameter counts: these caps reproduce the paper's widths.
 PAPER_PARAMETERS = {1: 1_925_313, 2: 2_005_953, 3: 1_922_650,
                     5: 1_883_428, 7: 1_892_188}
+PAPER_PLOT = Path(__file__).parent / "figures" / "problem_affine.png"
 
 
 def relative_errors(prediction, reference):
@@ -59,7 +60,6 @@ def evaluate(root):
     import numpy as np
     import torch
     from networks import AdjointNet
-    from problem_plot import plot_problems
     from report import generate, load_results, select_stages
     from training import predict
 
@@ -78,7 +78,7 @@ def evaluate(root):
             record["test_errors"] = relative_errors(predict(model, test["inputs"]), test["phi"])
         (directory / "metrics.json").write_text(json.dumps(record, indent=2) + "\n")
     generate(root / "figures", records)
-    plot_problems(Path(__file__).parent / "published" / "examples.npz", root / "figures" / "problems.png")
+    (root / "figures" / "problem_affine.png").write_bytes(PAPER_PLOT.read_bytes())
 
 
 def main():
@@ -105,11 +105,10 @@ def main():
             width_for_budget(channels, stages, args.parameters)
     if args.command == "figures":
         from report import generate
-        from problem_plot import plot_problems
         published = Path(__file__).parent / "published"
         records = json.loads((published / "metrics.json").read_text())["records"]
         generate(args.output / "figures", records)
-        plot_problems(published / "examples.npz", args.output / "figures" / "problems.png")
+        (args.output / "figures" / "problem_affine.png").write_bytes(PAPER_PLOT.read_bytes())
         return
     import torch
     torch.set_num_threads(4)
