@@ -10,10 +10,11 @@ STAGES = (1, 2, 3, 5, 7)
 
 
 def width_for_budget(in_channels, stages, parameters):
-    """Largest integer width whose trainable weights and biases fit the budget.
+    """Integer width whose trainable parameter count is closest to the target.
 
     Counting the layers below gives P(w) = a*w**2 + b*w + 1.
     Normalization statistics are buffers and do not enter this count.
+    Compare both sides of the target; ties prefer the smaller network.
     """
     if in_channels < 1 or stages < 1:
         raise ValueError("Input channels and stages must be positive")
@@ -22,8 +23,9 @@ def width_for_budget(in_channels, stages, parameters):
     else:
         a, b = 249 * stages - 9, 14 * stages + 9 * in_channels + 1
     if parameters < a + b + 1:
-        raise ValueError("Parameter budget is too small for width 1")
-    return (isqrt(b * b + 4 * a * (parameters - 1)) - b) // (2 * a)
+        raise ValueError("Parameter target is too small for width 1")
+    width = (isqrt(b * b + 4 * a * (parameters - 1)) - b) // (2 * a)
+    return min((width, width + 1), key=lambda w: abs(a * w * w + b * w + 1 - parameters))
 
 
 class UNet(nn.Module):

@@ -1,0 +1,24 @@
+# Submit from the project root. One GPU runs all 25 rectangle models.
+project_dir = $ENV(PWD)
+python_executable = $(project_dir)/.venv/bin/python
+
+universe = vanilla
+executable = $(python_executable)
+transfer_executable = False
+initialdir = $(project_dir)
+should_transfer_files = NO
+arguments = "-u reproduce.py all --problem rectangle --parameters 2000000 --output budget_2m"
+environment = "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 MPLBACKEND=Agg"
+
+request_cpus = 4
+request_gpus = 1
+require_gpus = (GlobalMemoryMb >= 8000)
+request_memory = 12GB
+request_disk = 4GB
+
+batch_name = optimal_control_rectangle_2m
+output = $(project_dir)/htcondor/logs/rectangle.$(ClusterId).$(ProcId).out
+error = $(project_dir)/htcondor/logs/rectangle.$(ClusterId).$(ProcId).err
+log = $(project_dir)/htcondor/logs/rectangle.$(ClusterId).log
+on_exit_hold = (ExitBySignal == True) || (ExitCode != 0)
+queue 1
