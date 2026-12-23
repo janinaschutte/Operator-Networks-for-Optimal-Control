@@ -13,8 +13,8 @@ For each parameter $\mu$, we solve on $\Omega=(0,1)^2$ with $T=1$:
 $$
 \min_{u\in L^2(0,T;L^2(\Omega))}
 \frac12\left[
-\alpha\int_\Omega\bigl(x_\mu(T,z)-x_\mu^T(z)\bigr)^2\,\mathrm{d}z
-+\int_0^T\int_\Omega u(t,z)^2\,\mathrm{d}z\,\mathrm{d}t
+\alpha\int_\Omega\bigl(x_\mu(T,z)-x_\mu^T(z)\bigr)^2 \mathrm{d}z
++\int_0^T\int_\Omega u(t,z)^2 \mathrm{d}z \mathrm{d}t
 \right]
 $$
 
@@ -43,11 +43,20 @@ The exact parameter ranges and coefficients are defined in [physics.py](physics.
 The network approximates the optimal terminal adjoint
 
 $$
-p_\mu^{\mathrm{opt}}=\varphi_\mu^{\mathrm{opt}}(T)
+\varphi_\mu^{\mathrm{opt}}(T)
 =\alpha\bigl(x_\mu^{\mathrm{opt}}(T)-x_\mu^T\bigr).
 $$
 
-Starting from this terminal value, the backward adjoint equation $-\partial_t\varphi_\mu^{\mathrm{opt}}=\nabla\cdot(\kappa_\mu\nabla\varphi_\mu^{\mathrm{opt}})$ with zero boundary values determines the control through $u_\mu^{\mathrm{opt}}=-\mathbf{1}_{\Omega_{\mathrm c}}\varphi_\mu^{\mathrm{opt}}$.
+Starting from this terminal value, solve the backward adjoint equation with zero boundary values and recover the optimal control through
+
+$$
+\begin{aligned}
+-\partial_t\varphi_\mu^{\mathrm{opt}}
+&=\nabla\cdot(\kappa_\mu\nabla\varphi_\mu^{\mathrm{opt}}),\\
+u_\mu^{\mathrm{opt}}
+&=-\mathbf{1}_{\Omega_{\mathrm c}}\varphi_\mu^{\mathrm{opt}}.
+\end{aligned}
+$$
 
 ## Install
 
