@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this software, please cite it as below."
+title: "Operator neural networks for parametrized optimal control"
+authors:
+  - family-names: Kleikamp
+    given-names: Hendrik
+  - family-names: Schütte
+    given-names: Janina Enrica
+repository-code: "https://github.com/janinaschutte/Operator-Networks-for-Optimal-Control"
+license: BSD-2-Clause
