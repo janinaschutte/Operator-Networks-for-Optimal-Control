@@ -13,8 +13,8 @@ For each parameter $\mu$, we solve on $\Omega=(0,1)^2$ with $T=1$:
 $$
 \min_{u\in L^2(0,T;L^2(\Omega))}
 \frac12\left[
-\alpha\left\|x_\mu(T)-x_\mu^T\right\|_{L^2(\Omega)}^2
-+\int_0^T\left\|u(t)\right\|_{L^2(\Omega)}^2\,\mathrm{d}t
+\alpha\int_\Omega\bigl(x_\mu(T,z)-x_\mu^T(z)\bigr)^2\,\mathrm{d}z
++\int_0^T\int_\Omega u(t,z)^2\,\mathrm{d}z\,\mathrm{d}t
 \right]
 $$
 
@@ -30,7 +30,7 @@ x_\mu(0)&=0&&\text{in }\Omega.
 \end{aligned}
 $$
 
-Here $x_\mu$ is the state, $u$ the control, $x_\mu^T$ the target, $\kappa_\mu$ the diffusivity and $\Omega_{\mathrm c}$ the control region. The weight $\alpha$ penalizes the final-state error, while the integral penalizes control energy.
+Here $x_\mu$ is the state, $u$ the control, $x_\mu^T$ the target, $\kappa_\mu$ the diffusivity and $\Omega_{\mathrm c}$ the control region. The weight $\alpha$ scales the final state error. The second term penalizes control energy.
 
 | Problem | Parameters | Target | Diffusivity | Control region | $\alpha$ |
 |---|---:|---|---|---|---:|
