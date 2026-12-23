@@ -1,9 +1,8 @@
 # Submit from the project root. One GPU runs all 25 affine models.
 project_dir = $ENV(PWD)
-python_executable = $(project_dir)/.venv/bin/python
 
 universe = vanilla
-executable = $(python_executable)
+executable = $(project_dir)/.venv/bin/python
 transfer_executable = False
 initialdir = $(project_dir)
 should_transfer_files = NO

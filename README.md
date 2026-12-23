@@ -51,9 +51,7 @@ condor_submit htcondor/interface.sub
 condor_submit htcondor/affine.sub
 ```
 
-These are **three jobs, one GPU each**. Each generates its problem's data and trains 25 fresh models sequentially (five architectures × five repeats), using the common **2,000,000-parameter target**. The resulting widths are **33, 64, 52, 40, 34**. Jobs use `.venv/bin/python`. to reuse another environment, submit with 
-`condor_submit -append "executable = /absolute/path/to/pOptCont/bin/python" htcondor/rectangle.sub`
-and similarly for the other two files. After all three jobs finish:
+These are **three jobs, one GPU each**. Each generates its problem's data and trains 25 fresh models sequentially (five architectures × five repeats), using the common **2,000,000-parameter target**. The resulting widths are **33, 64, 52, 40, 34**. Jobs use `.venv/bin/python` from this repository, created by the installation commands above. After all three jobs finish:
 
 ```bash
 .venv/bin/python reproduce.py evaluate --output budget_2m
@@ -69,7 +67,7 @@ Recreate the paper's table, interface error plot and problem illustration from t
 python reproduce.py figures
 ```
 
-Outputs are in `results/figures/`: `table.tex`, `table.csv`, `figure4.pdf`, `figure4.png`, the plot data `mean.dat`/`max.dat`, and `problem_affine.png`. The table uses CPU evaluations. Figure 4 uses GPU evaluations, as in the paper. `published/metrics.json` records per-sample errors and original checkpoint hashes.
+Outputs are in `results/figures/`: `table.tex`, `table.csv`, `figure4.png`, the plot data `mean.dat`/`max.dat`, and `problem_affine.png`. Figures are saved as PNG only. The table uses CPU evaluations. Figure 4 uses GPU evaluations, as in the paper. `published/metrics.json` records per-sample errors and original checkpoint hashes.
 
 ## What is where
 

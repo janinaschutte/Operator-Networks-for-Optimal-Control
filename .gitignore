@@ -1,6 +1,5 @@
 __pycache__/
 .venv/
 results/
-rerun/
 budget_2m/
 htcondor/logs/

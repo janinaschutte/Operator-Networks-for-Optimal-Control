@@ -108,7 +108,6 @@ def generate(output, records):
         axis.grid(True, which="both", alpha=.2)
         axis.legend(frameon=False, fontsize=8)
     figure.savefig(output / "figure4.png", dpi=200)
-    figure.savefig(output / "figure4.pdf")
     plt.close(figure)
     summary = {"selection": selected, "table": rows,
                "table_evaluation": "CPU", "figure4_evaluation": "GPU",
