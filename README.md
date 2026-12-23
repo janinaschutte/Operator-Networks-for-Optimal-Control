@@ -6,6 +6,49 @@ We learn the map from a target image (and a diffusivity image when it varies) to
 
 ![Smooth affine problem: target and diffusivity mapped to the optimal final-time adjoint](figures/problem_affine.png)
 
+## Optimal control problem
+
+For each parameter $\mu$, we solve on $\Omega=(0,1)^2$ with $T=1$:
+
+$$
+\min_{u\in L^2(0,T;L^2(\Omega))}
+\frac12\left[
+\alpha\left\|x_\mu(T)-x_\mu^T\right\|_{L^2(\Omega)}^2
++\int_0^T\left\|u(t)\right\|_{L^2(\Omega)}^2\,\mathrm{d}t
+\right]
+$$
+
+subject to
+
+$$
+\begin{aligned}
+\partial_t x_\mu-\nabla\cdot(\kappa_\mu\nabla x_\mu)
+&=\mathbf{1}_{\Omega_{\mathrm c}}u
+&&\text{in }(0,T)\times\Omega,\\
+x_\mu&=0&&\text{on }(0,T)\times\partial\Omega,\\
+x_\mu(0)&=0&&\text{in }\Omega.
+\end{aligned}
+$$
+
+Here $x_\mu$ is the state, $u$ the control, $x_\mu^T$ the target, $\kappa_\mu$ the diffusivity and $\Omega_{\mathrm c}$ the control region. The weight $\alpha$ penalizes the final-state error, while the integral penalizes control energy.
+
+| Problem | Parameters | Target | Diffusivity | Control region | $\alpha$ |
+|---|---:|---|---|---|---:|
+| Rectangle | 2 | Moving $0.3\times0.2$ rectangle | Constant $1$ | $\Omega$ | $10^3$ |
+| Interface | 3 | Moving ball of radius $0.15$ | Moving interface between $1$ and $10$ | $[0.2,0.8]^2$ | $10^4$ |
+| Smooth affine | 52 | Moving ball of radius $0.15$ | Smooth affine expansion with 50 coefficients | $[0.2,0.8]^2$ | $10^4$ |
+
+The exact parameter ranges and coefficients are defined in [physics.py](physics.py).
+
+The network approximates the optimal terminal adjoint
+
+$$
+p_\mu^{\mathrm{opt}}=\varphi_\mu^{\mathrm{opt}}(T)
+=\alpha\bigl(x_\mu^{\mathrm{opt}}(T)-x_\mu^T\bigr).
+$$
+
+Starting from this terminal value, the backward adjoint equation $-\partial_t\varphi_\mu^{\mathrm{opt}}=\nabla\cdot(\kappa_\mu\nabla\varphi_\mu^{\mathrm{opt}})$ with zero boundary values determines the control through $u_\mu^{\mathrm{opt}}=-\mathbf{1}_{\Omega_{\mathrm c}}\varphi_\mu^{\mathrm{opt}}$.
+
 ## Install
 
 Use **Python 3.12**. From this folder:
