@@ -1,4 +1,4 @@
-"""Recreate the paper table and interface figure from archived or new errors."""
+"""Create the results table and interface figure from a completed training run."""
 
 import argparse
 import csv
@@ -118,14 +118,10 @@ def generate(output, records):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, help="Use a complete new training run instead of archived paper errors.")
+    parser.add_argument("--results", type=Path, required=True, help="Directory containing the completed training run.")
     parser.add_argument("--output", type=Path, default=Path("figures"))
     args = parser.parse_args()
-    if args.results is None:
-        archive = Path(__file__).parent / "published/metrics.json"
-        records = json.loads(archive.read_text())["records"]
-    else:
-        records = load_results(args.results)
+    records = load_results(args.results)
     summary = generate(args.output, records)
     print("Selected stages:", summary["selection"])
     print("Table and figure:", args.output.resolve())

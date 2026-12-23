@@ -5,7 +5,6 @@ from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import LinearOperator, cg, splu
 
 
-PROBLEMS = ("rectangle", "interface", "affine")
 ALPHA = {"rectangle": 1_000.0, "interface": 10_000.0, "affine": 10_000.0}
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from physics import PROBLEMS, Reference, fields
+from physics import Reference, fields
 
 
 def sample_parameters(problem, repeat, n=64):

@@ -6,9 +6,6 @@ import torch
 from torch import nn
 
 
-STAGES = (1, 2, 3, 5, 7)
-
-
 def width_for_budget(in_channels, stages, parameters):
     """Integer width whose trainable parameter count is closest to the target.
 
@@ -114,7 +111,6 @@ class AdjointNet(nn.Module):
 
     def __init__(self, in_channels, stages, parameters):
         super().__init__()
-        self.parameter_budget = parameters
         self.width = width_for_budget(in_channels, stages, parameters)
         self.network = (UNet(in_channels, self.width) if stages == 1 else
                         ResidualStack(in_channels, stages, self.width))

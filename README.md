@@ -38,7 +38,7 @@ Here $x_\mu$ is the state, $u$ the control, $x_\mu^T$ the target, $\kappa_\mu$ t
 | Interface | 3 | Moving ball of radius $0.15$ | Moving interface between $1$ and $10$ | $[0.2,0.8]^2$ | $10^4$ |
 | Smooth affine | 52 | Moving ball of radius $0.15$ | Smooth affine expansion with 50 coefficients | $[0.2,0.8]^2$ | $10^4$ |
 
-The exact parameter ranges and coefficients are defined in [physics.py](physics.py).
+The exact parameter ranges are defined in [data.py](data.py) and the coefficients in [physics.py](physics.py).
 
 The network approximates the optimal terminal adjoint
 
@@ -111,15 +111,9 @@ These are **three jobs, one GPU each**. Each generates its problem's data and tr
 
 Data and models are in `budget_2m/`, plots and tables in `budget_2m/figures/`, and logs in `htcondor/logs/`. Existing model directories cause an error. Jobs do not resume interrupted training or overwrite models.
 
-#### Reproduce figures
+#### Figures and tables
 
-Recreate the paper's table, interface error plot and problem illustration from the included original measurements; no GPU or training is needed:
-
-```bash
-python reproduce.py figures
-```
-
-Outputs are in `results/figures/`: `table.tex`, `table.csv`, `figure4.png`, the plot data `mean.dat`/`max.dat`, and `problem_affine.png`. Figures are saved as PNG only. The table uses CPU evaluations. Figure 4 uses GPU evaluations, as in the paper. `published/metrics.json` records per-sample errors and original checkpoint hashes.
+Evaluation writes `table.tex`, `table.csv`, `figure4.png`, the plot data `mean.dat` and `max.dat`, and `problem_affine.png` to `budget_2m/figures/`.
 
 ## What is where
 

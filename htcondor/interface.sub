@@ -7,7 +7,7 @@ transfer_executable = False
 initialdir = $(project_dir)
 should_transfer_files = NO
 arguments = "-u reproduce.py all --problem interface --parameters 2000000 --output budget_2m"
-environment = "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 MPLBACKEND=Agg"
+environment = "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4"
 
 request_cpus = 4
 request_gpus = 1

@@ -36,7 +36,7 @@ def train_one(root, problem, repeat, stages, device, parameters):
     metrics = {"problem": problem, "repeat": repeat, "stages": stages,
                "parameters": sum(parameter.numel() for parameter in model.parameters()),
                "parameter_budget": parameters, "width": model.width}
-    # Figure 4 uses the original evaluation on the training GPU.
+    # The interface plot uses test errors evaluated on the training GPU.
     if problem == "interface":
         with np.load(root / "data" / problem / "test.npz") as test:
             metrics["test_errors_gpu"] = relative_errors(predict(model, test["inputs"]), test["phi"])
@@ -82,7 +82,6 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--output", type=Path, default=Path("results"))
-    commands.add_parser("figures", parents=[common], help="Recreate the published table and figures")
     preparation = commands.add_parser("data", parents=[common], help="Generate all reference data")
     preparation.add_argument("--problem", choices=PROBLEMS)
     training = commands.add_parser("train", parents=[common], help="Train one model on a CUDA GPU")
@@ -101,17 +100,10 @@ def main():
         channels = 1 if args.problem == "rectangle" else 2
         for stages in (args.stages,) if args.command == "train" else STAGES:
             width_for_budget(channels, stages, args.parameters)
-    if args.command == "figures":
-        from report import generate
-        published = Path(__file__).parent / "published"
-        records = json.loads((published / "metrics.json").read_text())["records"]
-        generate(args.output / "figures", records)
-        (args.output / "figures" / "problem_affine.png").write_bytes(PAPER_PLOT.read_bytes())
-        return
     import torch
     torch.set_num_threads(4)
     if args.command in ("train", "all") and not torch.cuda.is_available():
-        raise RuntimeError("The paper's training runs require a CUDA GPU; figures and data run on CPU.")
+        raise RuntimeError("Training requires a CUDA GPU. Data generation and evaluation run on CPU.")
     if args.command in ("data", "all"):
         from data import prepare
         problems = PROBLEMS if args.problem is None else (args.problem,)
